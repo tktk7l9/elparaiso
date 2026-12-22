@@ -1,6 +1,6 @@
 export const About = () => {
   return (
-    <div className={"container mx-auto lg:"}>
+    <div className={"container mx-auto"}>
       <p
         className={
           "px-2 pt-4 mb-20 mt-2 mx-2 text-left sm:pb-64 lg:px-44 lg:text-lg 2xl:px-96 2xl:text-xl motion-safe:animate-fade-in"

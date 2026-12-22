@@ -12,7 +12,7 @@
 - `/library` — ライブラリ
 - `/melodies` — 音楽
 - `/melodies/playlist` — プレイリスト詳細
-- `/store` — ストア（外部リンク: elparaiso.stores.jp）
+- `/store` — オンラインストア（elparaiso.stores.jp）への案内。ナビゲーションは直接ストアへ飛ぶ
 - `/contact` — コンタクト
 
 ## 技術スタック

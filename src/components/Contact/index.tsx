@@ -14,7 +14,7 @@ export const Contact = () => {
         <h1 className={"pt-2 text-sm font-normal uppercase tracking-widest text-gray-600 text-center"}>
           CONTACT
         </h1>
-        <p className={"pt-4"}>For all order inquires which include but not limited to:</p>
+        <p className={"pt-4"}>For all order inquiries, which include but not limited to:</p>
         <p>・Seeding Program</p>
         <p>・International</p>
         <p>・Wholesale</p>
