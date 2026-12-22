@@ -14,19 +14,15 @@ export const metadata: Metadata = {
   },
   description: '2021年より発足したコミュニティブランド。染め・プリント・グラフィックデザインで日々の感情や情景をプロダクトに反映。',
   icons: { icon: '/favicon.ico' },
+  // No title or description: every page inherits this object, and with them set each page was
+  // shared as the home page. Next fills in the page's own and resolves "./" to its path.
   openGraph: {
     type: 'website',
-    url: siteUrl,
+    url: './',
     siteName: 'EL PARAISO',
-    title: 'EL PARAISO',
-    description: '2021年より発足したコミュニティブランド。染め・プリント・グラフィックデザインで日々の感情や情景をプロダクトに反映。',
     locale: 'ja_JP',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'EL PARAISO',
-    description: '2021年より発足したコミュニティブランド。染め・プリント・グラフィックデザインで日々の感情や情景をプロダクトに反映。',
-  },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
