@@ -20,8 +20,16 @@ describe("root layout", () => {
   it("declares the site metadata with the canonical base URL", () => {
     expect(String(metadata.metadataBase)).toBe(`${siteUrl}/`);
     expect(metadata.title).toEqual({ template: "%s - EL PARAISO", default: "EL PARAISO" });
-    expect(metadata.openGraph?.url).toBe(siteUrl);
     expect(metadata.openGraph).toMatchObject({ locale: "ja_JP", siteName: "EL PARAISO" });
+  });
+
+  it("lets each page be shared under its own title and URL", () => {
+    // Whatever is set here is inherited by every page, so all of them were shared as the home page.
+    expect(metadata.openGraph?.url).toBe("./");
+    for (const card of [metadata.openGraph, metadata.twitter]) {
+      expect(card).not.toHaveProperty("title");
+      expect(card).not.toHaveProperty("description");
+    }
   });
 
   it("wraps every page in Japanese html with the shared header and footer", () => {
