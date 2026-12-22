@@ -31,7 +31,7 @@ describe("content pages", () => {
     ["library", Library, libraryMetadata, () => screen.getByRole("img", { name: /ライブラリ写真 13$/ })],
     ["melodies", Melodies, melodiesMetadata, () => screen.getByRole("link", { name: /^Spotifyで聴く/ })],
     ["projects", Projects, projectsMetadata, () => screen.getByText("projects page is coming soon")],
-    ["store", Store, storeMetadata, () => screen.getByText("store page is coming soon")],
+    ["store", Store, storeMetadata, () => screen.getByRole("link", { name: /^オンラインストアを見る/ })],
   ] as const)("/%s sets its title and renders its content", (name, Page, metadata, content) => {
     expect(metadata.title).toBe(name);
     render(<Page />);
@@ -41,8 +41,17 @@ describe("content pages", () => {
     expect(content()).toBeInTheDocument();
   });
 
+  it("/store sends visitors to the online store instead of saying it is coming soon", () => {
+    render(<Store />);
+    const link = screen.getByRole("link", { name: /^オンラインストアを見る/ });
+    expect(link).toHaveAttribute("href", "https://elparaiso.stores.jp/");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("/melodies/playlist shows the first playlist with its player", () => {
     expect(playlistMetadata.title).toBe("playlist");
+    expect(playlistMetadata.alternates?.canonical).toBe("/melodies");
     render(<PlaylistPage />);
     expect(screen.getByRole("heading", { level: 1, name: "melodies" })).toBeVisible();
     expect(screen.getByTitle("Spotify CURATED MELODIES #1")).toBeInTheDocument();

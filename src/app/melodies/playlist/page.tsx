@@ -4,7 +4,8 @@ import { PlaylistDetail } from 'src/components/PlaylistDetail'
 import { PageTitle } from 'src/components/PageTitle'
 import { PLAYLISTS } from 'src/lib/playlists'
 
-export const metadata: Metadata = { title: 'playlist' }
+// With one playlist this shows the same content as /melodies (melodiesView in src/lib/playlists.ts).
+export const metadata: Metadata = { title: 'playlist', alternates: { canonical: '/melodies' } }
 
 export default function PlaylistPage() {
   return (

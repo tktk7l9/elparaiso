@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   },
   description: '2021年より発足したコミュニティブランド。染め・プリント・グラフィックデザインで日々の感情や情景をプロダクトに反映。',
   icons: { icon: '/favicon.ico' },
+  // "./" is resolved per page, so every page names itself as the canonical one.
+  alternates: { canonical: './' },
   // No title or description: every page inherits this object, and with them set each page was
   // shared as the home page. Next fills in the page's own and resolves "./" to its path.
   openGraph: {

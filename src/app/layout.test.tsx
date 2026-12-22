@@ -32,6 +32,10 @@ describe("root layout", () => {
     }
   });
 
+  it("names each page as its own canonical URL", () => {
+    expect(metadata.alternates?.canonical).toBe("./");
+  });
+
   it("wraps every page in Japanese html with the shared header and footer", () => {
     const doc = renderLayout();
     expect(doc.documentElement.lang).toBe("ja");
