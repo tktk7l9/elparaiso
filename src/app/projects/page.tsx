@@ -2,7 +2,11 @@ import type { Metadata } from 'next'
 import { Headline } from 'src/components/Headline'
 import { PageTitle } from 'src/components/PageTitle'
 
-export const metadata: Metadata = { title: 'projects' }
+export const metadata: Metadata = {
+  title: 'projects',
+  description:
+    'EL PARAISO のプロジェクトを紹介するページ。準備中です。',
+}
 
 export default function Projects() {
   return (

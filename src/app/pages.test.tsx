@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { metadata as layoutMetadata } from "./layout";
 import Home, { metadata as homeMetadata } from "./page";
 import AboutPage, { metadata as aboutMetadata } from "./about/page";
 import ContactPage, { metadata as contactMetadata } from "./contact/page";
@@ -39,6 +40,14 @@ describe("content pages", () => {
     expect(logo()).toHaveAttribute("href", "/");
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
     expect(content()).toBeInTheDocument();
+  });
+
+  it("describes each page itself instead of repeating the layout's description", () => {
+    const descriptions = [aboutMetadata, contactMetadata, libraryMetadata, melodiesMetadata, projectsMetadata, storeMetadata].map(
+      (metadata) => metadata.description,
+    );
+    for (const description of descriptions) expect(description).toMatch(/EL ?PARAISO/);
+    expect(new Set([...descriptions, layoutMetadata.description]).size).toBe(descriptions.length + 1);
   });
 
   it("/store sends visitors to the online store instead of saying it is coming soon", () => {
