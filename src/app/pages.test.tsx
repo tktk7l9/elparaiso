@@ -29,7 +29,7 @@ describe("content pages", () => {
   it.each([
     ["about", AboutPage, aboutMetadata, () => screen.getByText(/2021年より発足/)],
     ["contact", ContactPage, contactMetadata, () => screen.getByRole("button", { name: "Submit" })],
-    ["library", Library, libraryMetadata, () => screen.getByRole("img", { name: /ライブラリ写真 13$/ })],
+    ["library", Library, libraryMetadata, () => screen.getByRole("img", { name: /バンダナと靴下$/ })],
     ["melodies", Melodies, melodiesMetadata, () => screen.getByRole("link", { name: /^Spotifyで聴く/ })],
     ["projects", Projects, projectsMetadata, () => screen.getByText("projects page is coming soon")],
     ["store", Store, storeMetadata, () => screen.getByRole("link", { name: /^オンラインストアを見る/ })],
